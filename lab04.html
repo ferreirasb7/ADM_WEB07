@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de A/B Testing</title>
+  <style>
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:800px;margin:0 auto}h2{font-size:1.1rem;color:#7c3aed;margin-bottom:14px}h3{font-size:.9rem;margin:14px 0 8px;color:#0f172a}.duas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}.col{background:#fff;border:2px solid #cbd5e1;border-radius:10px;padding:14px}.col.A{border-top:4px solid #64748b}.col.B{border-top:4px solid #7c3aed}label{display:block;font-size:.8rem;font-weight:700;margin-top:8px;margin-bottom:3px;color:#475569}input{width:100%;padding:7px 12px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:.85rem}.ctr{font-size:1.5rem;font-weight:900;color:#6b21a8;text-align:center;margin-bottom:6px;display:block}.res{background:#0f172a;border-radius:10px;padding:14px;color:#e2e8f0;font-size:.85rem;line-height:1.7;margin-top:10px}.res strong{color:#fff}.res .vitoria{color:#6ee7b7;font-size:1.15rem;font-weight:800;display:block;margin-bottom:6px}.res .alerta{color:#fca5a5;display:block;margin-top:6px}.res .obs{color:#cbd5e1;display:block;margin-top:6px;font-size:.78rem}@media(max-width:640px){.duas{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<h2>🅰️🅱️ Simulador de A/B Testing</h2>
+<div class="duas"><div class="col A"><h3 style="margin-top:0">Versão A</h3><span class="ctr" id="ctrA">—</span><label>Visitas:</label><input type="number" id="inVA" value="1000"><label>Cliques:</label><input type="number" id="inCLA" value="40"></div><div class="col B"><h3 style="margin-top:0">Versão B</h3><span class="ctr" id="ctrB">—</span><label>Visitas:</label><input type="number" id="inVB" value="1000"><label>Cliques:</label><input type="number" id="inCLB" value="65"></div></div><div class="res" id="res">Ajuste os números para comparar.</div>
+<script>
+function calc(){var va=parseFloat(document.getElementById("inVA").value)||0;var ca=parseFloat(document.getElementById("inCLA").value)||0;var vb=parseFloat(document.getElementById("inVB").value)||0;var cb=parseFloat(document.getElementById("inCLB").value)||0;if(va===0||vb===0)return;var cA=(ca/va*100);var cB=(cb/vb*100);document.getElementById("ctrA").textContent=cA.toFixed(2)+"%";document.getElementById("ctrB").textContent=cB.toFixed(2)+"%";var diff=Math.abs(cA-cB);var relativo=Math.max(cA,cB)/Math.min(cA,cB);var maior=cA>cB?"A":"B";var menor=cA>cB?"B":"A";var r="";if(va<100||vb<100){r+="<span class=\"alerta\">⚠️ Amostra pequena. Ideal: 1.000+ visitas por versão para resultado confiável.</span>";}if(relativo<1.15){r+="<span class=\"alerta\">⚠️ Diferença muito pequena entre as versões ("+diff.toFixed(2)+" p.p.). Provável ruído estatístico — não conclua ainda.</span>";}else{r+="<span class=\"vitoria\">🏆 Versão "+maior+" vence com "+Math.max(cA,cB).toFixed(2)+"% vs "+Math.min(cA,cB).toFixed(2)+"%</span>Diferença de "+diff.toFixed(2)+" p.p. ("+((relativo-1)*100).toFixed(0)+"% a mais em CTR). Sinal claro de que a mudança funciona.</div>";}r+="<span class=\"obs\">💡 Lembrete: hipótese clara, uma variável por vez e amostra suficiente antes de concluir.</span>";document.getElementById("res").innerHTML=r;}["inVA","inCLA","inVB","inCLB"].forEach(function(id){document.getElementById(id).addEventListener("input",calc);});calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funil de conversão — da visita à compra</title>
+  <style>
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:800px;margin:0 auto}h2{font-size:1.1rem;color:#7c3aed;margin-bottom:14px}label{display:block;font-size:.82rem;font-weight:700;margin-top:10px;margin-bottom:4px}input{width:100%;padding:8px 12px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:.85rem}.funil{display:flex;flex-direction:column;gap:6px;margin-top:14px}.etapa{cursor:pointer;position:relative}.barra{color:#fff;padding:12px 16px;border-radius:6px;font-weight:700;font-size:.82rem;display:flex;justify-content:space-between;align-items:center}.taxa{background:rgba(0,0,0,.25);padding:2px 8px;border-radius:4px;font-size:.72rem}.gargalo{background:#fef2f2;border-left:4px solid #dc2626;padding:10px 14px;border-radius:6px;font-size:.82rem;color:#991b1b;margin-top:12px;line-height:1.5}.info{background:#f5f3ff;border-left:4px solid #7c3aed;padding:12px 16px;border-radius:6px;font-size:.82rem;color:#5b21b6;line-height:1.6;margin-top:10px}
+  </style>
+</head>
+<body>
+<h2>🛒 Funil de conversão interativo</h2>
+<label>Visitas totais na loja:</label><input type="number" id="inVis" value="10000">
+<label>Visualizam algum produto:</label><input type="number" id="inProd" value="3500">
+<label>Adicionam ao carrinho:</label><input type="number" id="inCar" value="1500">
+<label>Concluem a compra:</label><input type="number" id="inComp" value="500">
+<div class="funil" id="funil"></div>
+<div class="gargalo" id="gargalo"></div>
+<div class="info" id="info"></div>
+<script>
+function atualizar(){var v=parseFloat(document.getElementById("inVis").value)||0;var p=parseFloat(document.getElementById("inProd").value)||0;var c=parseFloat(document.getElementById("inCar").value)||0;var co=parseFloat(document.getElementById("inComp").value)||0;if(v===0)return;var etapas=[{n:"1. Visita",val:v,cor:"#7c3aed"},{n:"2. Produto",val:p,cor:"#a855f7"},{n:"3. Carrinho",val:c,cor:"#c026d3"},{n:"4. Compra",val:co,cor:"#be185d"}];var html="";etapas.forEach(function(e,i){var pct=Math.max((e.val/v)*100,6);var taxa=i===0?"100%":((e.val/etapas[i-1].val)*100).toFixed(1)+"%";html+="<div class=\"etapa\"><div class=\"barra\" style=\"width:"+pct+"%;background:"+e.cor+"\"><span>"+e.n+" • "+e.val.toLocaleString("pt-BR")+"</span><span class=\"taxa\">"+taxa+"</span></div></div>";});document.getElementById("funil").innerHTML=html;var taxas=[(p/v*100),(c/p*100),(co/c*100)];var menor=taxas[0];var idx=0;for(var i=1;i<3;i++){if(taxas[i]<menor){menor=taxas[i];idx=i;}}var nomes=["visita → produto","produto → carrinho","carrinho → compra"];document.getElementById("gargalo").innerHTML="<strong>🚨 Maior gargalo:</strong> "+nomes[idx]+" com apenas "+menor.toFixed(1)+"% de avanço. É onde a otimização tem maior impacto.";var convFinal=(co/v*100).toFixed(2);document.getElementById("info").innerHTML="<strong>Taxa de conversão final:</strong> "+convFinal+"%. Meta típica de e-commerce saudável: 2% ou mais. "+(convFinal<2?"❌ Abaixo da meta — revisar checkout e prova social.":"✅ Dentro do esperado.");}["inVis","inProd","inCar","inComp"].forEach(function(id){document.getElementById(id).addEventListener("input",atualizar);});atualizar();
+</script>
+</body>
+</html>

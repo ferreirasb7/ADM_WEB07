@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de KPIs interativo</title>
+  <style>
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:820px;margin:0 auto}h2{font-size:1.1rem;color:#7c3aed;margin-bottom:14px}.botoes{display:flex;gap:6px;margin-bottom:14px}.mes{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;padding:7px 16px;border-radius:20px;font-size:.8rem;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit}.mes:hover{border-color:#7c3aed;color:#7c3aed}.mes.ativo{background:#7c3aed;color:#fff;border-color:#7c3aed}.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px}.kpi{background:#fff;border:2px solid #cbd5e1;border-radius:10px;padding:16px;text-align:center;position:relative;transition:.2s}.kpi:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(124,58,237,.15)}.kpi .ico{font-size:1.5rem;margin-bottom:4px;display:block}.kpi .valor{font-size:1.65rem;font-weight:900;color:#6b21a8;margin-bottom:2px}.kpi .nome{font-size:.72rem;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.3px}.kpi .trend{font-size:.72rem;font-weight:700;margin-top:6px}.trend.sobe{color:#059669}.trend.desce{color:#dc2626}.info{background:#f5f3ff;border-left:4px solid #7c3aed;border-radius:6px;padding:12px 16px;font-size:.82rem;color:#5b21b6;line-height:1.6}
+  </style>
+</head>
+<body>
+<h2>📈 Painel de KPIs de conteúdo</h2>
+<div class="botoes"><button type="button" class="mes ativo" data-m="jan">Janeiro</button><button type="button" class="mes" data-m="fev">Fevereiro</button><button type="button" class="mes" data-m="mar">Março</button></div>
+<div class="grade">
+  <div class="kpi"><span class="ico">🎯</span><div class="valor" id="kCTR">—</div><div class="nome">CTR</div><div class="trend" id="tCTR"></div></div>
+  <div class="kpi"><span class="ico">💔</span><div class="valor" id="kRej">—</div><div class="nome">Rejeição</div><div class="trend" id="tRej"></div></div>
+  <div class="kpi"><span class="ico">⏱️</span><div class="valor" id="kTempo">—</div><div class="nome">Tempo</div><div class="trend" id="tTempo"></div></div>
+  <div class="kpi"><span class="ico">💬</span><div class="valor" id="kConv">—</div><div class="nome">Conversão</div><div class="trend" id="tConv"></div></div>
+  <div class="kpi"><span class="ico">🔁</span><div class="valor" id="kRet">—</div><div class="nome">Retenção</div><div class="trend" id="tRet"></div></div>
+  <div class="kpi"><span class="ico">👁️</span><div class="valor" id="kVis">—</div><div class="nome">Visualizações</div><div class="trend" id="tVis"></div></div>
+</div>
+<div class="info" id="info">Selecione um mês para comparar a evolução dos 6 KPIs essenciais.</div>
+<script>
+var dados={jan:{ctr:2.1,rej:78,tempo:45,conv:1.2,ret:22,vis:8500},fev:{ctr:3.8,rej:62,tempo:70,conv:1.9,ret:28,vis:9600},mar:{ctr:5.2,rej:45,tempo:125,conv:2.8,ret:35,vis:11200}};function fmtTempo(s){if(s<60)return s+"s";return Math.floor(s/60)+"m"+(s%60)+"s";}function set(id,v){document.getElementById(id).textContent=v;}function trend(id,t){var el=document.getElementById(id);el.textContent=t;el.className="trend "+(t.indexOf("↑")===0?"sobe":"desce");}function atualizar(m){var d=dados[m];var p=dados[m==="mar"?"fev":m==="fev"?"jan":null];set("kCTR",d.ctr+"%");set("kRej",d.rej+"%");set("kTempo",fmtTempo(d.tempo));set("kConv",d.conv+"%");set("kRet",d.ret+"%");set("kVis",d.vis.toLocaleString("pt-BR"));if(p){trend("tCTR",(d.ctr>=p.ctr?"↑ ":"↓ ")+(d.ctr-p.ctr).toFixed(1)+" p.p.");trend("tRej",(d.rej<=p.rej?"↑ melhora  ":"↓ piora  ")+(d.rej-p.rej).toFixed(0)+" p.p.");trend("tTempo",(d.tempo>=p.tempo?"↑ ":"↓ ")+(d.tempo-p.tempo)+"s");trend("tConv",(d.conv>=p.conv?"↑ ":"↓ ")+(d.conv-p.conv).toFixed(1)+" p.p.");trend("tRet",(d.ret>=p.ret?"↑ ":"↓ ")+(d.ret-p.ret).toFixed(0)+" p.p.");trend("tVis",(d.vis>=p.vis?"↑ ":"↓ ")+(d.vis-p.vis).toLocaleString("pt-BR"));}else{document.querySelectorAll(".trend").forEach(function(t){t.textContent="";t.className="trend";});}document.getElementById("info").innerHTML="<strong>"+m.toUpperCase()+"</strong> — CTR "+d.ctr+"%, rejeição "+d.rej+"%, tempo "+fmtTempo(d.tempo)+". "+(m==="mar"?"✅ Otimização consolidada: todos os KPIs evoluíram.":m==="fev"?"📊 Título e meta reescritos; rejeição caiu, engajamento subiu.":"📉 Baseline: antes de qualquer otimização.");}document.querySelectorAll(".mes").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".mes").forEach(function(x){x.classList.remove("ativo");});b.classList.add("ativo");atualizar(b.dataset.m);});});atualizar("jan");
+</script>
+</body>
+</html>

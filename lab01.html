@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de objetivos SMART</title>
+  <style>
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:740px;margin:0 auto}h2{font-size:1.1rem;color:#7c3aed;margin-bottom:14px}label{display:block;font-size:.82rem;font-weight:700;margin-top:10px;margin-bottom:4px;color:#1e293b}input,select,textarea{width:100%;padding:8px 12px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:.85rem}.check{display:flex;gap:8px;align-items:flex-start;margin:8px 0;padding:10px 12px;background:#fff;border:1px solid #cbd5e1;border-radius:6px;font-size:.82rem;color:#334155;cursor:pointer}.check:hover{border-color:#7c3aed}.check input{margin-top:4px;width:auto}.check strong{color:#0f172a;display:inline}.resultado{background:#0f172a;border-radius:10px;padding:16px;margin-top:14px;color:#e2e8f0;font-size:.85rem;line-height:1.7}.resultado .nota{font-size:1.9rem;font-weight:900;color:#a855f7;display:block;margin-bottom:4px}.resultado strong{color:#fff}.resultado ul{padding-left:20px;margin-top:8px}.resultado .falta{color:#fca5a5}.resultado .ok{color:#6ee7b7}button.mostrar{background:#7c3aed;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;margin-top:12px}
+  </style>
+</head>
+<body>
+<h2>📌 Calculadora de objetivos SMART</h2>
+<label>Objetivo (texto livre):</label><input id="inObjetivo" value="Aumentar o tráfego orgânico do blog">
+<label>Número-alvo (mensurável):</label><input id="inNumero" type="number" value="20" placeholder="Ex: 20">
+<label>Unidade:</label><select id="inUnidade"><option>%</option><option>unidades</option><option>R$</option><option>leads</option><option>visitas</option></select>
+<label>Prazo:</label><input id="inPrazo" value="6 meses">
+<label>Métrica de acompanhamento:</label><input id="inMetrica" value="Sessões no Google Analytics">
+<div class="check"><input type="checkbox" id="ckEsp" checked><label for="ckEsp" style="margin:0;font-weight:400"><strong>S — Específico:</strong> clareza sobre o que será feito</label></div>
+<div class="check"><input type="checkbox" id="ckMen" checked><label for="ckMen" style="margin:0;font-weight:400"><strong>M — Mensurável:</strong> número e unidade definidos</label></div>
+<div class="check"><input type="checkbox" id="ckAca"><label for="ckAca" style="margin:0;font-weight:400"><strong>A — Alcançável:</strong> compatível com recursos e histórico</label></div>
+<div class="check"><input type="checkbox" id="ckRel" checked><label for="ckRel" style="margin:0;font-weight:400"><strong>R — Relevante:</strong> alinhado ao objetivo do negócio</label></div>
+<div class="check"><input type="checkbox" id="ckTem" checked><label for="ckTem" style="margin:0;font-weight:400"><strong>T — Temporal:</strong> com prazo definido</label></div>
+<button type="button" class="mostrar" onclick="avaliar()">Avaliar objetivo</button>
+<div class="resultado" id="resultado"><span class="nota">—</span>Preencha os campos e clique em avaliar.</div>
+<script>
+function avaliar(){var esp=document.getElementById("ckEsp").checked;var men=document.getElementById("ckMen").checked;var aca=document.getElementById("ckAca").checked;var rel=document.getElementById("ckRel").checked;var tem=document.getElementById("ckTem").checked;var obj=document.getElementById("inObjetivo").value;var num=document.getElementById("inNumero").value;var uni=document.getElementById("inUnidade").value;var prazo=document.getElementById("inPrazo").value;var met=document.getElementById("inMetrica").value;var total=0;if(esp)total++;if(men)total++;if(aca)total++;if(rel)total++;if(tem)total++;var nota=(total/5*100).toFixed(0);var txt="<span class=\"nota\">"+nota+"%</span><strong>Objetivo final:</strong> "+obj+" em "+num+uni+" em até "+prazo+", medido por "+met+".<br><strong>Critérios:</strong><ul>";if(!esp)txt+="<li class=\"falta\">⚠️ Deixe o objetivo mais específico (evite frases genéricas).</li>";else txt+="<li class=\"ok\">✅ Específico</li>";if(!men||!num)txt+="<li class=\"falta\">⚠️ Defina número e unidade mensurável.</li>";else txt+="<li class=\"ok\">✅ Mensurável: "+num+uni+"</li>";if(!aca)txt+="<li class=\"falta\">⚠️ Verifique se a meta é alcançável com o histórico atual.</li>";else txt+="<li class=\"ok\">✅ Alcançável</li>";if(!rel)txt+="<li class=\"falta\">⚠️ Conecte o objetivo ao negócio da empresa.</li>";else txt+="<li class=\"ok\">✅ Relevante</li>";if(!tem||!prazo)txt+="<li class=\"falta\">⚠️ Defina o prazo final.</li>";else txt+="<li class=\"ok\">✅ Temporal: "+prazo+"</li>";txt+="</ul>";document.getElementById("resultado").innerHTML=txt;}avaliar();
+</script>
+</body>
+</html>

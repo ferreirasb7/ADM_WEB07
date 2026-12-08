@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análise de tráfego por origem</title>
+  <style>
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:780px;margin:0 auto}h2{font-size:1.1rem;color:#7c3aed;margin-bottom:14px}h3{font-size:.88rem;margin:14px 0 6px;color:#0f172a}.linha{display:grid;grid-template-columns:140px 1fr 90px 60px;gap:8px;align-items:center;margin-bottom:8px;font-size:.84rem}.rotulo{font-weight:700;color:#334155}.barra-base{background:#e2e8f0;border-radius:20px;overflow:hidden;height:20px;position:relative}.barra-fill{height:100%;border-radius:20px;transition:width .3s;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;color:#fff;font-size:.7rem;font-weight:700}.num{text-align:right;font-weight:800;color:#6b21a8}.pct{text-align:right;font-weight:700;color:#475569;font-size:.78rem}.insight{background:#f5f3ff;border-left:4px solid #7c3aed;padding:12px 16px;border-radius:6px;font-size:.82rem;color:#5b21b6;margin-top:14px;line-height:1.6}@media(max-width:640px){.linha{grid-template-columns:100px 1fr 70px 50px;font-size:.76rem}}
+  </style>
+</head>
+<body>
+<h2>🔍 Distribuição de tráfego por canal</h2>
+<h3>Ajuste os números de cada canal:</h3>
+<div class="linha"><span class="rotulo">Busca orgânica:</span><input type="number" id="inOrg" value="5200" style="padding:5px 10px;border:1px solid #cbd5e1;border-radius:5px;font-family:inherit;font-size:.82rem"></div>
+<div class="linha"><span class="rotulo">Redes sociais:</span><input type="number" id="inSoc" value="2800" style="padding:5px 10px;border:1px solid #cbd5e1;border-radius:5px;font-family:inherit;font-size:.82rem"></div>
+<div class="linha"><span class="rotulo">Direto:</span><input type="number" id="inDir" value="1500" style="padding:5px 10px;border:1px solid #cbd5e1;border-radius:5px;font-family:inherit;font-size:.82rem"></div>
+<div class="linha"><span class="rotulo">Referências:</span><input type="number" id="inRef" value="900" style="padding:5px 10px;border:1px solid #cbd5e1;border-radius:5px;font-family:inherit;font-size:.82rem"></div>
+<div class="linha"><span class="rotulo">Tráfego pago:</span><input type="number" id="inPago" value="800" style="padding:5px 10px;border:1px solid #cbd5e1;border-radius:5px;font-family:inherit;font-size:.82rem"></div>
+<h3>Visualização:</h3>
+<div id="barras"></div>
+<div class="insight" id="insight"></div>
+<script>
+var canais=[{id:"inOrg",nome:"Orgânica",cor:"#7c3aed"},{id:"inSoc",nome:"Redes",cor:"#ec4899"},{id:"inDir",nome:"Direto",cor:"#10b981"},{id:"inRef",nome:"Referências",cor:"#0ea5e9"},{id:"inPago",nome:"Pago",cor:"#ea580c"}];function atualizar(){var vals=canais.map(function(c){return{...c,val:parseFloat(document.getElementById(c.id).value)||0};});var total=vals.reduce(function(a,b){return a+b.val;},0);if(total===0)return;var html="";vals.forEach(function(c){var pct=(c.val/total*100);html+="<div class=\"linha\"><span class=\"rotulo\">"+c.nome+"</span><div class=\"barra-base\"><div class=\"barra-fill\" style=\"width:"+pct+"%;background:"+c.cor+"\"></div></div><span class=\"num\">"+c.val.toLocaleString("pt-BR")+"</span><span class=\"pct\">"+pct.toFixed(1)+"%</span></div>";});document.getElementById("barras").innerHTML=html;var maxCanal=vals.reduce(function(a,b){return a.val>b.val?a:b;});var minCanal=vals.reduce(function(a,b){return a.val<b.val?a:b;});var org=vals.filter(function(c){return c.id==="inOrg";})[0];var pago=vals.filter(function(c){return c.id==="inPago";})[0];var diag="";if(org.val/total>0.4)diag="✅ Boa saúde de SEO: 40%+ do tráfego vem de busca orgânica — indica autoridade consolidada.";else if(org.val/total>0.2)diag="⚠️ Orgânica entre 20% e 40%: existe espaço para crescer em SEO. Reforçar palavras-chave e conteúdo.";else diag="❌ Orgânica baixa: dependência preocupante de outros canais. Priorizar SEO e conteúdo evergreen.";if(pago.val/total>0.3)diag+=" ⚠️ Pago acima de 30%: dependência alta de mídia paga.";document.getElementById("insight").innerHTML="<strong>Total: </strong>"+total.toLocaleString("pt-BR")+" visitas. <strong>Maior canal:</strong> "+maxCanal.nome+". <strong>Menor:</strong> "+minCanal.nome+".<br>"+diag;}canais.forEach(function(c){document.getElementById(c.id).addEventListener("input",atualizar);});atualizar();
+</script>
+</body>
+</html>
